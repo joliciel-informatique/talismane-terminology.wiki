@@ -1,7 +1,7 @@
 The Talismane Terminology Extractor is currently only available for French.
 Efforts are underway to make it more generic so it can apply to any language.
 
-Before beginning, make sure you follow the instructions in [[Setup]].
+Before beginning, make sure you follow the [Talismane installation instructions](https://github.com/urieli/talismane/wiki/Setup).
 
 <h2>Prerequisites</h2>
 
