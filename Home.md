@@ -12,7 +12,7 @@ Before beginning, make sure you follow the [Talismane installation instructions]
 </ul>
 
 Once PostgreSQL is installed, you need to download the database schema at:
-https://raw.githubusercontent.com/urieli/talismane/master/talismane_term_extractor/sql/terms_schema.sql
+https://raw.githubusercontent.com/urieli/talismane-terminology/master/talismane_term_extractor/sql/terms_schema.sql
 
 Next, to create the terms database:
 
