@@ -68,7 +68,7 @@ The following is the suggested directory structure for executing the Talismane t
 -|logs (containing log files)
 ```
 
-##Syntax analysis#
+## Syntax analysis
 
 The first step in terminology extraction is syntax analysis. During this step, Talismane analyses the syntax of a raw text file, and stores its syntax analysis results in another file, using the CoNLL-X format.
 
