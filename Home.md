@@ -6,7 +6,7 @@ Before beginning, make sure you follow the [Talismane installation instructions]
 
 * Recent Linux operating system, or Windows 10 Professional
 * Docker Compose: https://docs.docker.com/compose/install/
-* Java 1.11+: https://jdk.java.net/
+* Java 1.11+: https://www.oracle.com/java/technologies/javase-jdk15-downloads.html
 * Make (see below).
 * A text editor (Sublime Text, Notepad++, etc._)
 
