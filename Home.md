@@ -4,6 +4,7 @@ Before beginning, make sure you follow the [Talismane installation instructions]
 
 ## Prerequisites
 
+* Recent Linux operating system, or Windows 10 Professional
 * Docker Compose: https://docs.docker.com/compose/install/
 * Java 1.11+: https://jdk.java.net/
 * Make (see below).
@@ -25,13 +26,13 @@ Now, install the database using docker-compose.
 
 In the command-line, navigate to the directory where you unzipped the software.
 
-In Linux:
+Using make (assuming you managed to install it):
 ```
 make start-dep
 make create-schema
 ```
 
-On Windows:
+Without make on Windows (hopefully you won't need this):
 ```
 docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml build
 docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml up -d
