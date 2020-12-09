@@ -79,7 +79,7 @@ First, make sure you have prepared a text file out of which you want to extract 
 Place a file you want to analyse in a subdirectory of the <tt>corpus</tt> directory, and open a command console, navigate to the Talismane directory, and run the following command.
 
 <pre>
-java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar inFile=corpus/project1/termTest.txt outFile=analysis/project1/termTest.tal builtInTemplate=with_location inputEncoding=Cp1252 outputEncoding=UTF8
+java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=c:/data/input/frTest.txt --outFile=c:/data/output/frTest.tal --builtInTemplate=with_location --logConfigFile=examples/conf/logback.xml
 </pre>
 
 Options:
