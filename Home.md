@@ -24,27 +24,11 @@ After you download the distribution, unzip it, and copy the contents into your T
 
 Now, install the database using docker-compose.
 
-In the command-line, navigate to the directory where you unzipped the software.
+In the command-line, navigate to the directory where you unzipped the software, and run the following commands:
 
-Using `make` (assuming you managed to install it):
 ```shell
 make start-dep
 make create-schema
-```
-
-Without `make` on Windows (hopefully you won't need this):
-```shell
-docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml build
-docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml up -d
-docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml build flyway
-setx POSTGRES_HOST "postgres"
-setx POSTGRES_PORT "5432"
-setx POSTGRES_USER "talismane"
-setx POSTGRES_PASSWORD "talismanepassword"
-setx POSTGRES_DATABASE "terms-test"
-docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml run -T flyway
-setx POSTGRES_DATABASE "terms"
-docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml run -T flyway
 ```
 
 ## Directory structure
