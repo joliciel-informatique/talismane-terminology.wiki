@@ -109,12 +109,16 @@ java -jar talismane-term-viewer-[VERSION]-shaded.jar
 When the window opens, the first thing you want to do is go to Settings→Preferences.
 
 You need to enter the following items:
-<ul>
-<li>Database Project Code: Enter the project code chosen during terminology extraction</li>
-<li>CSV Separator: Enter the CSV separator used by your system (comma for English operating systems, semicolon for French).</li>
-<li>Editor: optionally, enter the path to a text editor used to open files in the corpus. Example: <tt>C:\Program Files\Notepad++\notepad++.exe</tt></li>
-<li>Arguments: optionally, arguments used to tell the editor which filename, line and column to navigate to. Example for Notepad++:<tt> -n%line -c%column %file</tt></li>
-</ul>
+
+* Database Project Code: Enter the project code chosen during terminology extraction 
+* CSV Separator: Enter the CSV separator used by your system (comma for English operating systems, semicolon for French).</li>
+* Editor: optionally, enter the path to a text editor used to open files in the corpus.
+  * Example for Notepad++ on Windows: `C:\Program Files\Notepad++\notepad++.exe`
+  * Example for Sublime Text on Windows: `C:\Program Files\Sublime Text\subl.exe`
+  * Example for Sublime Text on Linux: `/usr/bin/subl`
+* Arguments: optionally, arguments used to tell the editor which filename, line and column to navigate to.
+  * Example for Notepad++: ` -n%line -c%column %file`
+  * Example for Sublime Text: ` %file:%line:%column`
 
 Make sure you push the OK button.
 
