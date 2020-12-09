@@ -71,14 +71,12 @@ First, make sure you have prepared a text file out of which you want to extract 
 Place a file you want to analyse in a subdirectory of the <tt>corpus</tt> directory, and open a command console, navigate to the Talismane directory, and run the following command.
 
 <pre>
-java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=c:/data/input/frTest.txt --outFile=c:/data/output/frTest.tal --builtInTemplate=with_location --logConfigFile=examples/conf/logback.xml
+java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --inFile=c:/data/input/frTest.txt --outFile=c:/data/output/frTest.tal --builtInTemplate=with_location --logConfigFile=examples/conf/logback.xml
 </pre>
 
 Options:
 <ul>
 <li>builtInTemplate=with_location: this is required for terminology extraction to work</li>
-<li>inputEncoding: select the input encoding of your source text file. In the above command, it is in the default windows ANSI encoding (Cp1252).</li>
-<li>outputEncoding: it is best to select UTF8 here</li>
 </ul>
 
 In order to ensure that progress is being made, you can look at the log files generated in the <tt>logs</tt> directory, or else you can look at the syntax analysis file generated in the path indicated by the <tt>outFile</tt> parameter above. Make sure you open these files with an editor which does not lock the files, such as Notepad++.
@@ -90,15 +88,13 @@ Once syntax analysis is complete, you can procede to terminology extraction. Dur
 The command for terminology extraction is as follows.
 
 <pre>
-java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-term-extractor-X.X.X.jar command=extract inFile=analysis/project1/termTest.tal encoding=UTF8 databaseProperties=conf/jdbc-terms.properties depth=3 projectCode=termTest1
+java -jar talismane-term-extractor-[VERSION]-shaded.jar --sessionId=fr --inFile=c:/data/output/frTest.tal --projectCode=frenchTest
 </pre>
 
 Options:
 <ul>
+<li>sessionId: `fr` for French, `en` for English
 <li>inFile: taken as the outFile argument of the previous command</li>
-<li>encoding: use the outputEncoding defined in the previous command</li>
-<li>databaseProperties: the database properties file generated as per above</li>
-<li>depth: the maximum term depth to extract. Depth=1 means only the noun itself is extracted. Depth=2 means the noun is extracted with any modifiers (adjectives) and dependent prepositional phrases, stopping at the object of the prepositional phrase. Depth=3 will include modifiers of this object, etc. Coordination does not add to the depth.</li>
 <li>projectCode: an arbitrary project code used to identify this project downstream.</li>
 </ul>
 
@@ -107,14 +103,13 @@ Options:
 Finally, you can view and select term candidates using the following command:
 
 <pre>
-java -Xmx500M -jar talismane-term-viewer-X.X.Xb.jar
+java -jar talismane-term-viewer-[VERSION]-shaded.jar 
 </pre>
 
 When the window opens, the first thing you want to do is go to Settings→Preferences.
 
 You need to enter the following items:
 <ul>
-<li>Databse URL/username/password: Enter the database URL, username and password already entered in the <tt>jdbc-terms.properties</tt> file above.</li>
 <li>Database Project Code: Enter the project code chosen during terminology extraction</li>
 <li>CSV Separator: Enter the CSV separator used by your system (comma for English operating systems, semicolon for French).</li>
 <li>Editor: optionally, enter the path to a text editor used to open files in the corpus. Example: <tt>C:\Program Files\Notepad++\notepad++.exe</tt></li>
