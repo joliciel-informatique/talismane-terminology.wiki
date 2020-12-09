@@ -1,32 +1,45 @@
-The Talismane Terminology Extractor is currently only available for French.
-Efforts are underway to make it more generic so it can apply to any language.
+The Talismane Terminology Extractor is currently available in French and English.
 
 Before beginning, make sure you follow the [Talismane installation instructions](https://github.com/urieli/talismane/wiki/Setup).
 
-<h2>Prerequisites</h2>
+## Prerequisites
 
-<ul>
-<li>PostgreSQL 9.0+: <a href="http://www.postgresql.org/download/">http://www.postgresql.org/download/</a></li>
-<li>Java 1.8+: <a href="https://java.com/en/download/">https://java.com/en/download/</a></li>
-<li>Notepad++ (optional but recommended on Windows): <a href="http://notepad-plus-plus.org/">http://notepad-plus-plus.org/</a></li>
-</ul>
+* Docker Compose: https://docs.docker.com/compose/install/
+* Java 1.11+: https://jdk.java.net/
+* A text editor (Sublime Text, Notepad++, etc._)
 
-Once PostgreSQL is installed, you need to download the database schema at:
-https://raw.githubusercontent.com/urieli/talismane-terminology/master/talismane_term_extractor/sql/terms_schema.sql
+## Installing Talismane terminology extractor
 
-Next, to create the terms database:
+Download the most recent release from https://github.com/joliciel-informatique/talismane-terminology/releases
 
-<ol>
-<li>Open the command line console</li>
-<li>Navigate to the folder containing terms_schema.sql, e.g. <tt>cd c:\talismane\</tt>. If you don't navigate to this folder (on Windows), you're likely to get permissions problems.
-<li>Type <tt>psql postgres postgres</tt></li>
-<li>Enter the command: <tt>CREATE USER nlp PASSWORD 'nlp';</tt> (you may choose a better password of course)</li>
-<li>Enter the command: <tt>CREATE DATABASE terms OWNER=nlp TEMPLATE=template0 ENCODING='UTF8';</tt></li>
-<li>Enter the command: <tt>\connect terms nlp</tt></li>
-<li>Enter the command: <tt>\i terms_schema.sql</tt>
-</ol>
+The file you want will be the asset titled `talismane-terminology-distribution-[VERSION]-bin.zip`.
 
-You are now ready to begin extracting terms.
+After you download the distribution, unzip it, and copy the contents into your Talismane install directory.
+
+Now, install the database using docker-compose.
+
+In the command-line, navigate to the directory where you unzipped the software.
+
+In Linux:
+```
+make start-dep
+make create-schema
+```
+
+On Windows:
+```
+docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml build
+docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml up -d
+docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml build flyway
+setx POSTGRES_HOST "postgres"
+setx POSTGRES_PORT "5432"
+setx POSTGRES_USER "talismane"
+setx POSTGRES_PASSWORD "talismanepassword"
+setx POSTGRES_DATABASE "terms-test"
+docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml run -T flyway
+setx POSTGRES_DATABASE "terms"
+docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml run -T flyway
+```
 
 <h2>Directory structure</h2>
 
