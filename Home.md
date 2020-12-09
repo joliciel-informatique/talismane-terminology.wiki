@@ -26,14 +26,14 @@ Now, install the database using docker-compose.
 
 In the command-line, navigate to the directory where you unzipped the software.
 
-Using make (assuming you managed to install it):
-```
+Using `make` (assuming you managed to install it):
+```shell
 make start-dep
 make create-schema
 ```
 
-Without make on Windows (hopefully you won't need this):
-```
+Without `make` on Windows (hopefully you won't need this):
+```shell
 docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml build
 docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/deps.yml up -d
 docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml build flyway
@@ -47,10 +47,10 @@ setx POSTGRES_DATABASE "terms"
 docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml run -T flyway
 ```
 
-<h2>Directory structure</h2>
+## Directory structure
 
 The following is the suggested directory structure for executing the Talismane terminology extractor:
-<pre>
+```
 |talismane-X.X.X
 -|talismane-core-X.X.X-shaded.jar
 -|talismane-term-extractor-X.X.X-shaded.jar
@@ -66,9 +66,9 @@ The following is the suggested directory structure for executing the Talismane t
 -|corpus (containing the raw files being analysed, arranged in subfolders by project)
 -|analysis (containing syntax-analysed files)
 -|logs (containing log files)
-</pre>
+```
 
-<h2>Syntax analysis</h2>
+##Syntax analysis#
 
 The first step in terminology extraction is syntax analysis. During this step, Talismane analyses the syntax of a raw text file, and stores its syntax analysis results in another file, using the CoNLL-X format.
 
@@ -76,41 +76,41 @@ First, make sure you have prepared a text file out of which you want to extract 
 
 Place a file you want to analyse in a subdirectory of the <tt>corpus</tt> directory, and open a command console, navigate to the Talismane directory, and run the following command.
 
-<pre>
+```shell
 java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --inFile=c:/data/input/frTest.txt --outFile=c:/data/output/frTest.tal --builtInTemplate=with_location --logConfigFile=examples/conf/logback.xml
-</pre>
+```
 
 Options:
-<ul>
-<li>builtInTemplate=with_location: this is required for terminology extraction to work</li>
-</ul>
+
+* builtInTemplate=with_location: this is required for terminology extraction to work
+
 
 In order to ensure that progress is being made, you can look at the log files generated in the <tt>logs</tt> directory, or else you can look at the syntax analysis file generated in the path indicated by the <tt>outFile</tt> parameter above. Make sure you open these files with an editor which does not lock the files, such as Notepad++.
 
-<h2>Terminology extraction</h2>
+## Terminology extraction
 
 Once syntax analysis is complete, you can procede to terminology extraction. During this step, Talismane analyses the syntax analysis file, and extracts term candidates, currently defined as contiguous noun phrases. These terms are stored in the database created above.
 
 The command for terminology extraction is as follows.
 
-<pre>
+```shell
 java -jar talismane-term-extractor-[VERSION]-shaded.jar --sessionId=fr --inFile=c:/data/output/frTest.tal --projectCode=frenchTest
-</pre>
+```
 
 Options:
-<ul>
-<li>sessionId: `fr` for French, `en` for English
-<li>inFile: taken as the outFile argument of the previous command</li>
-<li>projectCode: an arbitrary project code used to identify this project downstream.</li>
-</ul>
 
-<h2>Terminology viewing and selection</h2>
+* sessionId: `fr` for French, `en` for English
+* inFile: taken as the outFile argument of the previous command
+* projectCode: an arbitrary project code used to identify this project downstream.
+
+
+## Terminology viewing and selection
 
 Finally, you can view and select term candidates using the following command:
 
-<pre>
+```shell
 java -jar talismane-term-viewer-[VERSION]-shaded.jar 
-</pre>
+```
 
 When the window opens, the first thing you want to do is go to Settings→Preferences.
 
