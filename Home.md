@@ -43,32 +43,24 @@ docker-compose -p TALISMANE_TERMINOLOGY -f docker-compose/runner.yml run -T flyw
 
 <h2>Directory structure</h2>
 
-In order for the Talismane Terminology Extractor to function correctly, you need to place the corpus being analysed in a sub-folder and not move it again afterwards. This is so that Talismane can always find the original files from which terms were extracted.
-
-It is suggested that you create the following structure:
+The following is the suggested directory structure for executing the Talismane terminology extractor:
 <pre>
 |talismane-X.X.X
--|talismane-core-X.X.X.jar
--|other jar files
--|lib (containing dependencies)
+-|talismane-core-X.X.X-shaded.jar
+-|talismane-term-extractor-X.X.X-shaded.jar
+-|talismane-term-viewer-X.X.X-shaded.jar
+-|frenchLanguagePack-X.X.X.zip
+-|englishLanguagePack-X.X.X.zip
 -|examples (containing files required to run examples)
 -|conf (containing configuration files)
+--|talismane-en-X.X.X.conf
+--|talismane-fr-X.X.X.conf
+-|docker-compose (containing the files required to setup the database using docker-compose)
+-|Makefile (a make file to simplify running docker-compose on Linux)
 -|corpus (containing the raw files being analysed, arranged in subfolders by project)
 -|analysis (containing syntax-analysed files)
 -|logs (containing log files)
 </pre>
-
-Before starting, you'll want to generate a jdbc-terms.properties file, and place it in the <tt>conf</tt> directory.
-
-The <tt>jdbc-terms.properties</tt> file should look something like this:
-<pre>
-jdbc.driverClassName=org.postgresql.Driver
-jdbc.url=jdbc:postgresql://localhost:5432/terms?charSet=UTF-8
-jdbc.username=nlp
-jdbc.password=nlp
-</pre>
-
-Obviously, the username, password, and database name should be changed if you selected different names when installing the database.
 
 <h2>Syntax analysis</h2>
 
