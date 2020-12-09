@@ -6,7 +6,12 @@ Before beginning, make sure you follow the [Talismane installation instructions]
 
 * Docker Compose: https://docs.docker.com/compose/install/
 * Java 1.11+: https://jdk.java.net/
+* Make (see below).
 * A text editor (Sublime Text, Notepad++, etc._)
+
+To install `make` on Windows:
+* Install [chocolatey](https://chocolatey.org/install)
+* From the PowerShell, run `choco install make`
 
 ## Installing Talismane terminology extractor
 
