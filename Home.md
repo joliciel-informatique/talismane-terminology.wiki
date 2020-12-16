@@ -61,7 +61,7 @@ First, make sure you have prepared a text file out of which you want to extract 
 Place a file you want to analyse in a subdirectory of the <tt>corpus</tt> directory, and open a command console, navigate to the Talismane directory, and run the following command.
 
 ```shell
-java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --inFile=c:/data/input/frTest.txt --outFile=c:/data/output/frTest.tal --builtInTemplate=with_location --logConfigFile=examples/conf/logback.xml
+java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --inFile=c:/data/input/frTest.txt --outFile=c:/data/output/frTest.tal --builtInTemplate=with_location --logConfigFile=examples/conf/logback.xml --encoding=UTF8
 ```
 
 Options:
@@ -78,7 +78,7 @@ Once syntax analysis is complete, you can procede to terminology extraction. Dur
 The command for terminology extraction is as follows.
 
 ```shell
-java -jar talismane-term-extractor-[VERSION]-shaded.jar --sessionId=fr --inFile=c:/data/output/frTest.tal --projectCode=frenchTest
+java -jar talismane-term-extractor-[VERSION]-shaded.jar --sessionId=fr --inFile=c:/data/output/frTest.tal --projectCode=frenchTest --encoding=UTF8
 ```
 
 Options:
@@ -86,7 +86,7 @@ Options:
 * sessionId: `fr` for French, `en` for English
 * inFile: taken as the outFile argument of the previous command
 * projectCode: an arbitrary project code used to identify this project downstream.
-
+* encoding: the encoding used when analyzing the syntax above
 
 ## Terminology viewing and selection
 
