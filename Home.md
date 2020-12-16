@@ -103,8 +103,8 @@ You need to enter the following items:
 * Database Project Code: Enter the project code chosen during terminology extraction 
 * CSV Separator: Enter the CSV separator used by your system (comma for English operating systems, semicolon for French).</li>
 * Editor: optionally, enter the path to a text editor used to open files in the corpus.
-  * Example for Notepad++ on Windows: `C:\Program Files\Notepad++\notepad++.exe`
-  * Example for Sublime Text on Windows: `C:\Program Files\Sublime Text\subl.exe`
+  * Example for Notepad++ on Windows: `"C:\Program Files\Notepad++\notepad++.exe"` (with the quotes)
+  * Example for Sublime Text on Windows: `"C:\Program Files\Sublime Text\subl.exe"` (with the quotes)
   * Example for Sublime Text on Linux: `/usr/bin/subl`
 * Arguments: optionally, arguments used to tell the editor which filename, line and column to navigate to.
   * Example for Notepad++: ` -n%line -c%column %file`
