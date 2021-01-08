@@ -1,14 +1,12 @@
 The Talismane Terminology Extractor is currently available in French and English.
 
-Before beginning, make sure you follow the [Talismane installation instructions](https://github.com/urieli/talismane/wiki/Setup).
-
 ## Prerequisites
 
 * Recent Linux operating system, or Windows 10 Professional
 * Docker Compose: https://docs.docker.com/compose/install/
 * Java 1.11+: https://www.oracle.com/java/technologies/javase-jdk15-downloads.html
 * Make (see below).
-* A text editor (Sublime Text, Notepad++, etc._)
+* Recommended: a text editor (Sublime Text, Notepad++, etc.)
 
 To install `make` on Windows:
 * Install [chocolatey](https://chocolatey.org/install)
@@ -30,6 +28,9 @@ In the command-line, navigate to the directory where you unzipped the software, 
 make start-dep
 make create-schema
 ```
+
+**Note:** You should not normally have to run `make start-dep` again after you restart the computer. However, if the database is not found, try running this command.
+You only need to rerun `make create-schema` when you download new versions of the terminology extractor, in order to bring the underlying database schema up-to-date.
 
 ## Syntax analysis
 
