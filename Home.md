@@ -12,6 +12,9 @@ To install `make` on Windows:
 * Install [chocolatey](https://chocolatey.org/install)
 * From the PowerShell, run `choco install make`
 
+To install `make` on Debian/Ubuntu:
+* `sudo apt-get install build-essential`
+
 ## Installing Talismane terminology extractor
 
 Download the most recent release from https://github.com/joliciel-informatique/talismane-terminology/releases
