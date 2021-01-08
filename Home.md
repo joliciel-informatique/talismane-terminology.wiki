@@ -31,54 +31,47 @@ make start-dep
 make create-schema
 ```
 
-## Directory structure
-
-The following is the suggested directory structure for executing the Talismane terminology extractor:
-```
-|talismane-X.X.X
--|talismane-core-X.X.X-shaded.jar
--|talismane-term-extractor-X.X.X-shaded.jar
--|talismane-term-viewer-X.X.X-shaded.jar
--|frenchLanguagePack-X.X.X.zip
--|englishLanguagePack-X.X.X.zip
--|examples (containing files required to run examples)
--|conf (containing configuration files)
---|talismane-en-X.X.X.conf
---|talismane-fr-X.X.X.conf
--|docker-compose (containing the files required to setup the database using docker-compose)
--|Makefile (a make file to simplify running docker-compose on Linux)
--|corpus (containing the raw files being analysed, arranged in subfolders by project)
--|analysis (containing syntax-analysed files)
--|logs (containing log files)
-```
-
 ## Syntax analysis
 
 The first step in terminology extraction is syntax analysis. During this step, Talismane analyses the syntax of a raw text file, and stores its syntax analysis results in another file, using the CoNLL-X format.
 
 First, make sure you have prepared a text file out of which you want to extract terminology (Talismane can currently only analyse raw text files).
 
-Place a file you want to analyse in a subdirectory of the <tt>corpus</tt> directory, and open a command console, navigate to the Talismane directory, and run the following command.
+Place a file you want to analyse in a directory of your choice, and open a command console, navigate to the Talismane directory.
+
+Run the following command for French:
 
 ```shell
-java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --inFile=c:/data/input/frTest.txt --outFile=c:/data/output/frTest.tal --builtInTemplate=with_location --logConfigFile=examples/conf/logback.xml --encoding=UTF8
+java -Xmx1G -jar -Dconfig.file=conf/talismane-fr-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=examples/input/MoteurStirling.txt --outFile=data/MoteurStirling.tal --builtInTemplate=with_location --logConfigFile=conf/logback.xml
+```
+
+Run the following command for English:
+```shell
+java -Xmx1G -jar -Dconfig.file=conf/talismane-en-[VERSION].conf talismane-core-[VERSION]-shaded.jar --analyse --sessionId=en --encoding=UTF8 --inFile=examples/input/StirlingEngine.txt --outFile=data/StirlingEngine.tal --builtInTemplate=with_location --logConfigFile=conf/logback.xml
 ```
 
 Options:
 
-* builtInTemplate=with_location: this is required for terminology extraction to work
-
+* builtInTemplate=with_location: this is required for the terminology viewer to allow you to open text files correctly from within the viewer.
 
 In order to ensure that progress is being made, you can look at the log files generated in the <tt>logs</tt> directory, or else you can look at the syntax analysis file generated in the path indicated by the <tt>outFile</tt> parameter above. Make sure you open these files with an editor which does not lock the files, such as Notepad++.
+
+**Note:** If you use absolute paths for the `--inFile` and `--outFile` options, your terminology database will depend on these files always remaining in this absolute location. If you use relative paths inside the Talismane directory, the terminology viewer will always function if it is run from inside the Talismane directory.
 
 ## Terminology extraction
 
 Once syntax analysis is complete, you can procede to terminology extraction. During this step, Talismane analyses the syntax analysis file, and extracts term candidates, currently defined as contiguous noun phrases. These terms are stored in the database created above.
 
-The command for terminology extraction is as follows.
+Run the following command for French:
 
 ```shell
-java -jar talismane-term-extractor-[VERSION]-shaded.jar --sessionId=fr --inFile=c:/data/output/frTest.tal --projectCode=frenchTest --encoding=UTF8
+java -jar talismane-term-extractor-[VERSION]-shaded.jar --sessionId=fr --inFile=data/MoteurStirling.tal --projectCode=frenchTest --encoding=UTF8 --logConfigFile=conf/logback.xml
+```
+
+Run the following command for English:
+
+```shell
+java -jar talismane-term-extractor-[VERSION]-shaded.jar --sessionId=en --inFile=data/StirlingEngine.tal --projectCode=englishTest --encoding=UTF8 --logConfigFile=conf/logback.xml
 ```
 
 Options:
@@ -93,14 +86,14 @@ Options:
 Finally, you can view and select term candidates using the following command:
 
 ```shell
-java -jar talismane-term-viewer-[VERSION]-shaded.jar 
+java -jar talismane-term-viewer-[VERSION]-shaded.jar --logConfigFile=conf/logback.xml
 ```
 
 When the window opens, the first thing you want to do is go to Settings→Preferences.
 
 You need to enter the following items:
 
-* Database Project Code: Enter the project code chosen during terminology extraction 
+* Database Project Code: Enter the project code chosen during terminology extraction, in the examples above either "frenchTest" for French, or "englishTest" for English.
 * CSV Separator: Enter the CSV separator used by your system (comma for English operating systems, semicolon for French).</li>
 * Editor: optionally, enter the path to a text editor used to open files in the corpus.
   * Example for Notepad++ on Windows: `"C:\Program Files\Notepad++\notepad++.exe"` (with the quotes)
@@ -116,6 +109,4 @@ Then, go to File→Open Database...
 
 At this point, the terms you extracted should appear. If none appear, lower the minimum frequency, and reload.
 
-You can now navigate among terms, mark terms that interest you, show only marked terms, and then export them for usage in another software package.
-
-
+You can now navigate among terms, mark terms that interest you, show only marked terms, and then export them for usage elsewhere.
