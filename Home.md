@@ -1,3 +1,5 @@
+[[https://raw.githubusercontent.com/wiki/joliciel-informatique/talismane/pics/TalismaneLogo300px.png]]
+
 The Talismane Terminology Extractor is currently available in French and English.
 
 ## Prerequisites
